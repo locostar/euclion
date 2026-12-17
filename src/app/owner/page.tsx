@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Armchair, LogOut, RefreshCw, UsersRound, UserRoundCheck, WalletCards } from "lucide-react";
 import { AuthGate } from "../auth-gate";
 import { authClient } from "@/lib/auth-client";
+import { OwnerAnalysis } from "./analysis";
 import styles from "./page.module.css";
 
 type Summary = {
@@ -119,6 +120,7 @@ function OwnerDashboard({ academyName, userName }: { academyName: string; userNa
               </dl>
               <p className={styles.note}>직접 기록한 청구·납부 내역입니다. 이전 달 미납은 포함하지 않으며, 실제 결제·환불은 처리하지 않습니다.</p>
             </section>
+            <OwnerAnalysis refresh={attempt} currentYear={Number(summary.period.slice(0, 4))} />
           </>}
 
       <footer className={styles.footer}><Link href="/">PC 화면으로 이동</Link><span>확인 시각과 날짜는 한국 시간 기준입니다.</span></footer>

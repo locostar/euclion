@@ -8,6 +8,8 @@ import { GET as getSales } from "../src/app/api/sales/route";
 import { GET as getLayout, PUT as putLayout } from "../src/app/api/dashboard-layout/route";
 import { GET as getStudentAnalysis, PUT as putStudentAnalysis, POST as postAdmission, DELETE as deleteAdmission } from "../src/app/api/student-analysis/route";
 import { GET as getOwnerSummary } from "../src/app/api/owner-summary/route";
+import { GET as getOwnerAnalysis } from "../src/app/api/owner-analysis/route";
+import { GET as getWinterSchool, POST as postWinterSchool, DELETE as deleteWinterSchool } from "../src/app/api/winter-school/route";
 
 const academyTestWorker = {
   async fetch(request: Request, env: CloudflareEnv) {
@@ -17,6 +19,12 @@ const academyTestWorker = {
     if (path === "/api/academy/join-code") return generate(request);
     if (path === "/api/academy") return request.method === "POST" ? createAcademy(request) : getAcademy(request);
     if (path === "/api/owner-summary") return getOwnerSummary(request);
+    if (path === "/api/owner-analysis") return getOwnerAnalysis(request);
+    if (path === "/api/winter-school") {
+      if (request.method === "POST") return postWinterSchool(request);
+      if (request.method === "DELETE") return deleteWinterSchool(request);
+      return getWinterSchool(request);
+    }
     if (path === "/api/billing") return request.method === "PATCH" ? patchBilling(request) : getBilling(request);
     if (path === "/api/sales") return getSales(request);
     if (path === "/api/dashboard-layout") return request.method === "PUT" ? putLayout(request) : getLayout(request);

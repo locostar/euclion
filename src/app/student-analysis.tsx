@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { analysisGrades, snapshotSchema, type AnalysisGroup, type AdmissionInput } from "@/lib/student-analysis";
+import { WinterSchool } from "./winter-school";
 
 type Student = { id: string; name: string; school: string | null; grade: string | null; graduated_school: string | null; status: string; enrolled_on: string };
 type Snapshot = { period: string; groups_json: string };
@@ -18,7 +19,7 @@ function readGroups(snapshot: Snapshot): AnalysisGroup[] {
   return parsed.data.groups;
 }
 
-export function StudentAnalysis() {
+export function StudentAnalysis({ isOwner }: { isOwner: boolean }) {
   const [data, setData] = useState<AnalysisData | null>(null);
   const [period, setPeriod] = useState(getMonth);
   const [groups, setGroups] = useState<AnalysisGroup[]>([]);
@@ -169,6 +170,7 @@ export function StudentAnalysis() {
         <div className="table-wrap"><table><thead><tr><th>연도</th><th>학생</th><th>당시 구분·졸업 학교</th><th>대학교·학과</th><th>결과</th><th>입결·출처</th><th>관리</th></tr></thead><tbody>{data.admissions.map((item) => <tr key={item.id}><td>{item.admission_year}</td><td>{item.student_name}</td><td>{item.cohort} · {item.graduated_school || "미입력"}</td><td>{item.university} {item.department}</td><td>{item.outcome}</td><td>{item.admission_detail || "미입력"}<br />{item.source || "출처 미입력"}</td><td><button className="text-link" onClick={() => setForm({ id: item.id, studentId: item.student_id, year: String(item.admission_year), university: item.university, department: item.department, outcome: item.outcome, cohort: item.cohort, graduatedSchool: item.graduated_school, detail: item.admission_detail, source: item.source })}>수정</button> <button className="text-link" disabled={saving} onClick={() => void deleteAdmission(item.id)}>삭제</button></td></tr>)}</tbody></table></div>
         {!data.admissions.length && <p>등록된 진학 기록이 없습니다.</p>}
       </section>
+      {isOwner && <WinterSchool />}
     </>}
   </>;
 }

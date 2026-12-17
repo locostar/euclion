@@ -22,6 +22,24 @@
 .stat > span:last-child { color: #82978a; font-size: 11px; line-height: 1.5; margin-top: 9px; }
 .note { color: #71887b; font-size: 12px; line-height: 1.7; margin-top: 14px; }
 .finance { background: white; border: 1px solid #e3ede6; border-radius: 16px; padding: 24px; margin-top: 32px; }
+.analysis { margin-top: 38px; }
+.analysis > h2 { margin-top: 7px; font-size: 20px; }
+.modeButtons { display: flex; gap: 8px; margin: 18px 0; }
+.modeButtons button { border: 1px solid #dce9df; border-radius: 9px; background: white; color: #536f61; padding: 10px 14px; font-weight: 700; }
+.modeButtons button[aria-pressed="true"] { background: #256c5a; border-color: #256c5a; color: white; }
+.exampleNotice { padding: 12px 14px; border: 1px solid #e6d9a8; background: #fff9e6; border-radius: 10px; color: #715d21; line-height: 1.6; margin-bottom: 14px; font-size: 12px; }
+.analysisPanel { background: white; border: 1px solid #e3ede6; border-radius: 16px; padding: 22px; margin-top: 14px; }
+.analysisPanel h3 { font-size: 17px; }
+.analysisGroup { margin-top: 23px; }
+.analysisGroup h4 { font-size: 13px; color: #416252; margin: 0 0 9px; }
+.analysisGroup ul { list-style: none; margin: 0; padding: 0; }
+.analysisGroup li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #edf2ee; padding: 10px 0; color: #5d756a; line-height: 1.5; }
+.analysisGroup li strong { color: #245c49; white-space: nowrap; }
+.analysisGroup > p { color: #82978a; font-size: 12px; line-height: 1.6; }
+.yearLabel { display: grid; gap: 7px; margin-top: 18px; color: #647d70; font-size: 12px; font-weight: 700; }
+.yearLabel select { width: 100%; padding: 10px; border: 1px solid #dce9df; border-radius: 8px; background: white; color: #173c32; }
+.winterTotal { margin-top: 18px; padding: 14px; background: #f0f7f1; border-radius: 10px; color: #5d756a; }
+.winterTotal strong { float: right; color: #245c49; font-size: 18px; }
 .money { margin: 0; }
 .money > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid #edf2ee; }
 .money dt { color: #416252; font-weight: 700; }

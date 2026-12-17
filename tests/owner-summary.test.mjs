@@ -51,14 +51,14 @@ test("owner summary isolates academies, restricts access and calculates current 
   }));
   try {
     const db = await mf.getD1Database("DB");
-    for (const migration of ["0000_worthless_menace.sql", "0001_complete_toxin.sql", "0002_ambitious_nicolaos.sql", "0003_youthful_taskmaster.sql", "0004_happy_silver_samurai.sql", "0005_lazy_felicia_hardy.sql", "0013_academy_join_codes.sql"]) {
+    for (const migration of ["0000_worthless_menace.sql", "0001_complete_toxin.sql", "0002_ambitious_nicolaos.sql", "0003_youthful_taskmaster.sql", "0004_happy_silver_samurai.sql", "0005_lazy_felicia_hardy.sql", "0013_academy_join_codes.sql", "0015_student_analysis.sql", "0016_winter_school.sql"]) {
       const sql = await readFile(new URL(`../migrations/${migration}`, import.meta.url), "utf8");
       await db.batch(sql.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean).map((s) => db.prepare(s)));
     }
 
-    async function call(path, body, cookie, ip = "192.0.2.1") {
+    async function call(path, body, cookie, ip = "192.0.2.1", method) {
       return mf.dispatchFetch(`https://example.test${path}`, {
-        method: body === undefined ? "GET" : "POST",
+        method: method ?? (body === undefined ? "GET" : "POST"),
         headers: {
           origin: "https://example.test",
           "content-type": "application/json",
@@ -142,6 +142,76 @@ test("owner summary isolates academies, restricts access and calculates current 
     assert.equal(other.emptySeats, 64);
     assert.equal(other.billed, 999999);
     assert.equal(other.received, 0);
+
+    await db.prepare("UPDATE students SET grade = '재수', graduated_school = '예시고' WHERE id = 'present'").run();
+    await db.prepare("UPDATE students SET grade = '삼수', graduated_school = '가상고' WHERE id = 'old'").run();
+    await db.prepare("UPDATE students SET grade = '고2', school = '예시고' WHERE id = 'exited'").run();
+    assert.equal((await call("/api/owner-analysis", undefined, member, "192.0.2.2")).status, 403);
+    assert.equal((await call("/api/winter-school", undefined, member, "192.0.2.2")).status, 403);
+    assert.equal((await call("/api/winter-school", { kind: "season", year: 2025 }, member, "192.0.2.2")).status, 403);
+    const invalidOrigin = await mf.dispatchFetch("https://example.test/api/winter-school", {
+      method: "POST",
+      headers: { origin: "https://other.example", "content-type": "application/json", cookie: owner },
+      body: JSON.stringify({ kind: "season", year: 2025 }),
+    });
+    assert.equal(invalidOrigin.status, 403);
+    response = await call("/api/owner-analysis", undefined, owner);
+    let analysis = await response.json();
+    assert.equal(analysis.winter, null);
+    assert.deepEqual(analysis.current.grades, [
+      { label: "고2", count: 1 }, { label: "삼수", count: 1 }, { label: "재수", count: 1 },
+    ]);
+
+    assert.equal((await call("/api/winter-school", { kind: "season", year: 2025 }, owner)).status, 201);
+    assert.equal((await call("/api/winter-school", { kind: "season", year: 2025 }, owner)).status, 409);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2025, studentId: "other", grade: "재수", school: "타 학원" }, owner)).status, 404);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2025, studentId: "present", grade: "재수", school: "" }, owner)).status, 400);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2025, studentId: "present", grade: "재수", school: "예시고" }, owner)).status, 201);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2025, studentId: "old", grade: "삼수", school: "가상고" }, owner)).status, 201);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2025, studentId: "present", grade: "재수", school: "수정고" }, owner)).status, 201);
+
+    for (const [id, org, student, admissionYear, university, outcome, cohort, school] of [
+      ["admission1", academy.id, "present", 2026, "예시대", "진학", "재수", "수정고"],
+      ["admission2", academy.id, "present", 2027, "예시대", "진학", "재수", "수정고"],
+      ["admission3", academy.id, "old", 2026, "다른대", "합격", "삼수", "가상고"],
+      ["admission4", academy.id, "old", 2024, "옛대학", "진학", "삼수", "가상고"],
+      ["admission5", otherAcademy.id, "other", 2026, "외부대", "진학", "재수", "외부고"],
+    ]) {
+      await db.prepare(`INSERT INTO student_admission_results
+        (id, organization_id, student_id, admission_year, university, department, outcome, cohort, graduated_school)
+        VALUES (?, ?, ?, ?, ?, '', ?, ?, ?)`)
+        .bind(id, org, student, admissionYear, university, outcome, cohort, school).run();
+    }
+    response = await call("/api/owner-analysis?year=2025", undefined, owner);
+    analysis = await response.json();
+    assert.deepEqual(analysis.years, [2025]);
+    assert.equal(analysis.winter.total, 2);
+    assert.deepEqual(analysis.winter.schools, [{ label: "가상고", count: 1 }, { label: "수정고", count: 1 }]);
+    assert.deepEqual(analysis.winter.universities, [{ label: "예시대", count: 1 }]);
+    assert.deepEqual(analysis.winter.pathways, [{ grade: "재수", school: "수정고", university: "예시대", count: 1 }]);
+    assert.equal((await call("/api/owner-analysis?year=2024", undefined, owner)).status, 404);
+    response = await call("/api/owner-analysis", undefined, otherOwner, "192.0.2.3");
+    const otherAnalysis = await response.json();
+    assert.equal(otherAnalysis.winter, null);
+    assert.deepEqual(otherAnalysis.current.universities, [{ label: "외부대", count: 1 }]);
+    response = await call("/api/winter-school", undefined, otherOwner, "192.0.2.3");
+    const otherWinter = await response.json();
+    assert.deepEqual(otherWinter.seasons, []);
+    assert.deepEqual(otherWinter.participants, []);
+    assert.equal((await call("/api/winter-school", { year: 2025, studentId: "present" }, otherOwner, "192.0.2.3", "DELETE")).status, 404);
+    assert.equal((await call("/api/winter-school", { year: 2025, studentId: "present" }, owner, "192.0.2.1", "DELETE")).status, 200);
+    response = await call("/api/owner-analysis?year=2025", undefined, owner);
+    analysis = await response.json();
+    assert.equal(analysis.winter.total, 1);
+    assert.deepEqual(analysis.winter.universities, []);
+    assert.equal((await call("/api/winter-school", { kind: "season", year: 2024 }, owner)).status, 201);
+    assert.equal((await call("/api/winter-school", { kind: "participant", year: 2024, studentId: "present", grade: "고3", school: "수정고" }, owner)).status, 201);
+    response = await call("/api/owner-analysis?year=2024", undefined, owner);
+    analysis = await response.json();
+    assert.deepEqual(analysis.years, [2025, 2024]);
+    assert.equal(analysis.winter.year, 2024);
+    assert.equal(analysis.winter.total, 1);
+    assert.deepEqual(analysis.winter.grades, [{ label: "고3", count: 1 }]);
   } finally {
     await mf.dispose();
   }
