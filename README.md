@@ -16,7 +16,7 @@ npm run dev
 
 브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
 
-서비스 소개 페이지는 [http://localhost:3000/intro](http://localhost:3000/intro)에서 확인할 수 있습니다. 구독 결제와 무료 체험 만료 제한은 아직 구현되지 않았습니다.
+서비스 소개 페이지는 [http://localhost:3000/intro](http://localhost:3000/intro), 계획 중인 요금 안내는 [http://localhost:3000/pricing](http://localhost:3000/pricing)에서 확인할 수 있습니다. 표시된 요금은 확정 전이며 구독 결제와 무료 체험 만료 제한은 아직 구현되지 않았습니다.
 
 ## 검증
 

@@ -10,7 +10,7 @@ export default function Introduction() {
         <nav className={styles.nav} aria-label="소개 페이지 메뉴">
           <a href="#features">주요 기능</a>
           <a href="#examples">활용 예시</a>
-          <a href="#pricing">이용 안내</a>
+          <Link href="/pricing">요금 안내</Link>
           <Link className={styles.login} href="/">로그인</Link>
         </nav>
       </header>
@@ -144,8 +144,8 @@ export default function Introduction() {
       </section>
 
       <section className={styles.pricing} id="pricing">
-        <div><p className={styles.eyebrow}>이용 안내</p><h2>함께 만들어가는 유클리온</h2><p>구독 요금과 무료 체험 정책은 준비 중입니다. 확정 후 안내할게요.</p></div>
-        <Link className={styles.primary} href="/">로그인 / 계정 만들기 <ArrowRight size={17} /></Link>
+        <div><p className={styles.eyebrow}>이용 안내</p><h2>함께 만들어가는 유클리온</h2><p>무료 체험과 구독 요금제를 준비하고 있어요. 계획 중인 요금을 확인해 보세요.</p></div>
+        <Link className={styles.primary} href="/pricing">요금 안내 보기 <ArrowRight size={17} /></Link>
       </section>
       <footer className={styles.footer}>© Euclion · 학원 운영을 위한 공간</footer>
     </main>
