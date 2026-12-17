@@ -49,7 +49,10 @@ export async function GET(request: Request) {
     }
   }
 
-  return apiJson({ academy: result, sessionId: session.session.id });
+  const suspension = !result
+    ? await env.DB.prepare("SELECT 1 FROM platform_member_suspension WHERE user_id = ? LIMIT 1").bind(session.user.id).first()
+    : null;
+  return apiJson({ academy: result, sessionId: session.session.id, hasSuspendedAcademy: Boolean(suspension) });
 }
 
 export async function POST(request: Request) {

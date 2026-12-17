@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, LayoutDashboard, UsersRound, WalletCards } from "lucide-react";
+import { getPlatformContent } from "@/lib/platform-content";
 import styles from "./page.module.css";
 
-export default function Introduction() {
+export const dynamic = "force-dynamic";
+
+export default async function Introduction() {
+  const content = await getPlatformContent();
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -18,8 +22,8 @@ export default function Introduction() {
       <section className={styles.hero}>
         <div>
           <p className={styles.eyebrow}>학원 운영을 위한 하나의 공간</p>
-          <h1>바쁜 학원의 하루,<br /><span>유클리온과 함께.</span></h1>
-          <p className={styles.lead}>학생부터 수업, 수강료까지. 흩어진 학원 업무를 한곳에서 관리하세요.</p>
+          <h1>{content.intro_headline}<br /><span>{content.intro_subheadline}</span></h1>
+          <p className={styles.lead}>{content.intro_description}</p>
           <Link className={styles.primary} href="/">유클리온 시작하기 <ArrowRight size={17} /></Link>
           <p className={styles.note}>계정 생성 후 새 학원을 등록하거나 기존 학원에 참여할 수 있어요.</p>
         </div>

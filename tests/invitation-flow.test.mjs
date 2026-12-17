@@ -31,7 +31,7 @@ test("invitations require email verification before granting membership", async 
   }));
   try {
     const db = await mf.getD1Database("DB");
-    for (const migration of ["0000_worthless_menace.sql", "0001_complete_toxin.sql", "0002_ambitious_nicolaos.sql"]) {
+    for (const migration of ["0000_worthless_menace.sql", "0001_complete_toxin.sql", "0002_ambitious_nicolaos.sql", "0018_platform_admin.sql"]) {
       const sql = await readFile(new URL(`../migrations/${migration}`, import.meta.url), "utf8");
       const statements = sql.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean);
       await db.batch(statements.map((statement) => db.prepare(statement)));

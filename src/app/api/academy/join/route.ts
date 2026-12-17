@@ -28,6 +28,10 @@ export async function POST(request: Request) {
   if (!academy) return apiError(400, "INVALID_JOIN_CODE", invalidMessage);
 
   const organizationId = academy.organization_id;
+  const suspension = await env.DB.prepare(
+    "SELECT 1 FROM platform_member_suspension WHERE organization_id = ? AND user_id = ?",
+  ).bind(organizationId, session.user.id).first();
+  if (suspension) return apiError(403, "MEMBERSHIP_SUSPENDED", "이 학원에서의 이용이 정지되어 있습니다. 서비스 운영자에게 문의해 주세요.");
   const hash = await hashJoinCode(env.BETTER_AUTH_SECRET, organizationId, parsed.data.code);
   const now = Date.now();
   const id = crypto.randomUUID();

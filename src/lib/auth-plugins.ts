@@ -1,4 +1,5 @@
 import { createAccessControl, organization } from "better-auth/plugins";
+import { APIError } from "better-auth/api";
 import { sendEmail } from "./email";
 
 const statements = {
@@ -41,6 +42,16 @@ export function createAuthPlugins(env: CloudflareEnv, baseURL: string) {
   return [
     organization({
       ...organizationOptions,
+      organizationHooks: {
+        beforeAcceptInvitation: async ({ invitation, user }) => {
+          const suspended = await env.DB.prepare(
+            "SELECT 1 FROM platform_member_suspension WHERE organization_id = ? AND user_id = ?",
+          ).bind(invitation.organizationId, user.id).first();
+          if (suspended) {
+            throw new APIError("FORBIDDEN", { message: "이 학원에서의 이용이 정지되어 있습니다. 서비스 운영자에게 문의해 주세요." });
+          }
+        },
+      },
       sendInvitationEmail: async ({
         id,
         email,

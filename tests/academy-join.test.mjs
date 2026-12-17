@@ -48,6 +48,8 @@ test("academy numbers and one-time codes safely enroll staff", async () => {
     await db.batch(salesMigration.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean).map((s) => db.prepare(s)));
     const analysisMigration = await readFile(new URL("../migrations/0015_student_analysis.sql", import.meta.url), "utf8");
     await db.batch(analysisMigration.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean).map((s) => db.prepare(s)));
+    const platformMigration = await readFile(new URL("../migrations/0018_platform_admin.sql", import.meta.url), "utf8");
+    await db.batch(platformMigration.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean).map((s) => db.prepare(s)));
     const existing = await db.prepare("SELECT issued_month, sequence FROM academy_number WHERE organization_id = ?").bind("existing").first();
     assert.deepEqual(existing, { issued_month: "202602", sequence: 1 });
 
