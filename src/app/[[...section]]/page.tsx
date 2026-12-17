@@ -17,6 +17,7 @@ import { DashboardSales } from "../dashboard-sales";
 import { SalesAnalysis } from "../sales-analysis";
 import { StudentAnalysis } from "../student-analysis";
 import { paymentMethodLabels, type PaymentMethod } from "@/lib/payment-method";
+import { ROOM_COUNT, TOTAL_SEATS, roomCapacity } from "@/lib/seat-configuration";
 
 type Page = "dashboard" | "students" | "withdrawn-students" | "student-new" | "student-analysis" | "consultations" | "classes" | "class-new" | "schedule" | "attendance" | "attendance-list" | "seats" | "billing" | "billing-settings" | "payments" | "sales" | "academy" | "staff" | "permissions";
 type Student = {
@@ -253,10 +254,10 @@ function toStudent(row: StudentApi): Student {
   };
 }
 
-const seatRooms = Array.from({ length: 8 }, (_, index) => ({
+const seatRooms = Array.from({ length: ROOM_COUNT }, (_, index) => ({
   number: index + 1,
   side: index < 4 ? "좌측 구역" : "우측 구역",
-  capacity: index < 4 ? 10 : 6,
+  capacity: roomCapacity(index + 1),
 }));
 
 function formatDuration(enteredAt: number, now: number) {
@@ -1341,7 +1342,7 @@ function Dashboard({ academy, user }: {
         <PageHeading eyebrow="STUDY ROOM" title="좌석 배치도" description="좌석에 마우스를 올리면 학생, 입실 시각, 누적 이용 시간이 표시됩니다." action={<div className="seat-demo-actions"><Button variant="outline" onClick={() => void changeDemoSeats("add")} disabled={savingDemo || seatOccupancies.some((seat) => seat.is_demo)}>더미 데이터 추가</Button><Button variant="outline" onClick={() => void changeDemoSeats("remove")} disabled={savingDemo || !seatOccupancies.some((seat) => seat.is_demo)}>더미 데이터 삭제</Button></div>} />
         {message && <div className="success-message">{message}</div>}
         {error && <p className="error-message" role="alert">{error}</p>}
-        <div className="seat-info panel"><div><strong>총 {formatNumber(64)}석</strong><span>홀수 방은 남학생 · 짝수 방은 여학생 전용</span></div><div className="seat-legend"><span><i className="seat-legend-present" /> 출석(입실)</span><span><i className="seat-legend-absent" /> 결석(미스캔)</span><span><i className="seat-legend-free" /> 공좌석</span><span><i className="seat-legend-exited" /> 퇴실</span></div></div>
+        <div className="seat-info panel"><div><strong>총 {formatNumber(TOTAL_SEATS)}석</strong><span>홀수 방은 남학생 · 짝수 방은 여학생 전용</span></div><div className="seat-legend"><span><i className="seat-legend-present" /> 출석(입실)</span><span><i className="seat-legend-absent" /> 결석(미스캔)</span><span><i className="seat-legend-free" /> 공좌석</span><span><i className="seat-legend-exited" /> 퇴실</span></div></div>
         {movingSeatStudentId && <div className="panel seat-move-banner"><span><strong>{students.find((student) => student.id === movingSeatStudentId)?.name}</strong> 학생을 이동할 빈 좌석을 선택해 주세요.</span><Button variant="outline" disabled={savingSeat} onClick={() => setMovingSeatStudentId(null)}>이동 취소</Button></div>}
         <section className="panel seat-unassigned-panel">
           <div className="seat-unassigned-heading">

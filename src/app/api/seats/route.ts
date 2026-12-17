@@ -1,5 +1,6 @@
 import { getAcademyContext, apiError, apiJson } from "@/lib/api-context";
 import { isSameDateInTimeZone } from "@/lib/date-utils";
+import { roomCapacity } from "@/lib/seat-configuration";
 import {
   parseJson,
   seatAssignmentInput,
@@ -42,10 +43,6 @@ const demoStudents: {
   { name: "서현우", gender: "male", school: "인천해송고등학교", grade: "고3", minutesAgo: 276 },
   { name: "조유나", gender: "female", school: "인천포스코고등학교", grade: "재수", minutesAgo: 362 },
 ];
-
-function roomCapacity(roomNumber: number) {
-  return roomNumber <= 4 ? 10 : 6;
-}
 
 export async function GET(request: Request) {
   const result = await getAcademyContext(request);

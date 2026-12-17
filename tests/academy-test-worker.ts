@@ -7,6 +7,7 @@ import { GET as getBilling, PATCH as patchBilling } from "../src/app/api/billing
 import { GET as getSales } from "../src/app/api/sales/route";
 import { GET as getLayout, PUT as putLayout } from "../src/app/api/dashboard-layout/route";
 import { GET as getStudentAnalysis, PUT as putStudentAnalysis, POST as postAdmission, DELETE as deleteAdmission } from "../src/app/api/student-analysis/route";
+import { GET as getOwnerSummary } from "../src/app/api/owner-summary/route";
 
 const academyTestWorker = {
   async fetch(request: Request, env: CloudflareEnv) {
@@ -15,6 +16,7 @@ const academyTestWorker = {
     if (path === "/api/academy/join") return join(request);
     if (path === "/api/academy/join-code") return generate(request);
     if (path === "/api/academy") return request.method === "POST" ? createAcademy(request) : getAcademy(request);
+    if (path === "/api/owner-summary") return getOwnerSummary(request);
     if (path === "/api/billing") return request.method === "PATCH" ? patchBilling(request) : getBilling(request);
     if (path === "/api/sales") return getSales(request);
     if (path === "/api/dashboard-layout") return request.method === "PUT" ? putLayout(request) : getLayout(request);
