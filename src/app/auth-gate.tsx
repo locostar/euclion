@@ -29,11 +29,11 @@ function Logo() {
   return <div className="brand auth-brand"><span className="brand-mark"><span /></span><span>euclion<span className="brand-dot">.</span></span></div>;
 }
 
-function AuthCard({ children }: { children: React.ReactNode }) {
+export function AuthCard({ children }: { children: React.ReactNode }) {
   return <main className="auth-page"><section className="auth-card"><Logo />{children}</section></main>;
 }
 
-function AuthForm() {
+export function AuthForm({ guardian = false }: { guardian?: boolean }) {
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -72,8 +72,9 @@ function AuthForm() {
 
   return <div className="auth-content">
     <span className="auth-icon"><LockKeyhole size={21} /></span>
-    <h1>{mode === "sign-in" ? "다시 만나 반가워요" : "Euclion 시작하기"}</h1>
-    <p>{mode === "sign-in" ? "학원 업무를 안전하게 이어서 관리하세요." : "계정을 만든 뒤 새 학원을 등록하거나 기존 학원에 참여하세요."}</p>
+    <h1>{guardian ? (mode === "sign-in" ? "학부모 로그인" : "학부모 계정 만들기") : mode === "sign-in" ? "다시 만나 반가워요" : "Euclion 시작하기"}</h1>
+    <p>{guardian ? "로그인 후 원장님에게 받은 자녀 연결 코드를 입력해 주세요." : mode === "sign-in" ? "학원 업무를 안전하게 이어서 관리하세요." : "계정을 만든 뒤 새 학원을 등록하거나 기존 학원에 참여하세요."}</p>
+    {guardian && <p>이메일 소유 확인과 비밀번호 찾기 화면은 아직 제공하지 않습니다.</p>}
     <form className="auth-form" onSubmit={submit}>
       {mode === "sign-up" && <label className="field">이름<input autoComplete="name" required maxLength={100} value={name} onChange={(event) => setName(event.target.value)} /></label>}
       <label className="field">이메일<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label>

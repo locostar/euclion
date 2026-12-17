@@ -1,0 +1,41 @@
+.page { min-height: 100vh; background: #f3f8f7; color: #172f32; padding: 0 20px 40px; }
+.shell { max-width: 700px; margin: 0 auto; }
+.header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+.logo { color: #113d3d; font-size: 24px; font-weight: 850; letter-spacing: -1px; text-decoration: none; }
+.logo span { color: #19ad9c; }
+.header button, .sectionTitle button { display: inline-flex; gap: 6px; align-items: center; color: #526e70; border: 0; background: transparent; cursor: pointer; font-size: 13px; }
+.welcome { padding: 30px 0; }
+.welcome p, .eyebrow { margin: 0 0 9px; color: #159485; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.welcome h1 { margin: 0 0 10px; font-size: clamp(26px, 7vw, 36px); letter-spacing: -1.5px; }
+.welcome span { color: #617c7c; font-size: 15px; }
+.connect, .card { padding: 24px; background: white; border: 1px solid #e1ecea; border-radius: 20px; box-shadow: 0 8px 30px #224d4210; }
+.connect h2, .card h2, .sectionTitle h2 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+.connect p:not(.eyebrow), .card p { color: #67807f; font-size: 13px; line-height: 1.7; }
+.connect form label { display: block; margin: 18px 0 8px; font-size: 13px; font-weight: 700; }
+.connect form div { display: flex; gap: 8px; }
+.connect input { width: 100%; min-width: 0; border: 1px solid #d5e5e2; border-radius: 10px; padding: 12px; font-size: 14px; }
+.connect form button { flex-shrink: 0; padding: 12px 16px; border: 0; border-radius: 10px; background: #137f74; color: white; font-weight: 700; cursor: pointer; }
+.connect form button:disabled { opacity: .6; }
+.connect small { display: block; margin-top: 12px; color: #718b88; font-size: 12px; line-height: 1.6; }
+.sectionTitle { display: flex; justify-content: space-between; align-items: end; margin: 34px 0 16px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; }
+.tabs button { flex-shrink: 0; padding: 10px 16px; border: 1px solid #dbeae7; border-radius: 12px; background: white; text-align: left; color: #375d5a; font-weight: 700; cursor: pointer; }
+.tabs button small { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; }
+.tabs button.active { background: #137f74; border-color: #137f74; color: white; }
+.card { margin-bottom: 14px; }
+.cardHeading { display: flex; align-items: center; justify-content: space-between; }
+.icon { display: grid; width: 42px; height: 42px; place-items: center; background: #e7f7f3; color: #168a7d; border-radius: 12px; }
+.seatStatus { display: block; margin: 24px 0 8px; font-size: 23px; }
+.card .note { margin-bottom: 0; }
+.charges { list-style: none; padding: 0; margin: 16px 0 0; }
+.charges li { display: flex; justify-content: space-between; gap: 14px; padding: 16px 0; border-top: 1px solid #edf2f1; }
+.charges li > div { display: grid; align-content: start; gap: 5px; }
+.charges li strong { font-size: 14px; }
+.charges li span { color: #728886; font-size: 12px; }
+.chargeAmount { text-align: right; white-space: nowrap; }
+.charges li .paid { color: #128474; font-weight: 700; }
+.charges li .unpaid { color: #d77835; font-weight: 700; }
+.empty, .message { padding: 18px; color: #728886; background: #fff; border-radius: 12px; font-size: 14px; }
+.error { padding: 12px; color: #ad413c; background: #fff1f0; border-radius: 10px; font-size: 13px; }
+.footer { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 28px; color: #809592; font-size: 11px; line-height: 1.6; text-align: center; }
+@media (max-width: 420px) { .page { padding-inline: 14px; } .connect, .card { padding: 19px; } }

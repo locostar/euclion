@@ -1,0 +1,14 @@
+.panel { display: grid; gap: 14px; margin-top: 20px; }
+.panel h2, .panel h3, .panel p { margin: 0; }
+.panel h3 { font-size: 15px; }
+.panel p, .panel small { color: #64748b; font-size: 13px; line-height: 1.6; }
+.panel > button { justify-self: start; }
+.panel a { color: #087c77; text-decoration: underline; }
+.code { display: grid; gap: 6px; padding: 16px; border: 1px solid #99ded4; border-radius: 12px; background: #eafaf7; overflow-wrap: anywhere; }
+.code code { font-size: 18px; font-weight: 700; user-select: all; }
+.code span { font-size: 13px; color: #526969; }
+.list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e6ebef; border-radius: 10px; }
+.list small { display: block; overflow-wrap: anywhere; }
+.list button { flex-shrink: 0; padding: 7px 10px; border: 1px solid #d5dfe3; border-radius: 7px; background: white; cursor: pointer; }
+.list button:disabled { opacity: .5; cursor: wait; }

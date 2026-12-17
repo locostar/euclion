@@ -10,6 +10,9 @@ import { GET as getStudentAnalysis, PUT as putStudentAnalysis, POST as postAdmis
 import { GET as getOwnerSummary } from "../src/app/api/owner-summary/route";
 import { GET as getOwnerAnalysis } from "../src/app/api/owner-analysis/route";
 import { GET as getWinterSchool, POST as postWinterSchool, DELETE as deleteWinterSchool } from "../src/app/api/winter-school/route";
+import { GET as getGuardians, POST as createGuardianInvitation, DELETE as deleteGuardian } from "../src/app/api/guardian/manage/route";
+import { POST as claimGuardianInvitation } from "../src/app/api/guardian/claim/route";
+import { GET as getGuardianChildren } from "../src/app/api/guardian/children/route";
 
 const academyTestWorker = {
   async fetch(request: Request, env: CloudflareEnv) {
@@ -20,6 +23,13 @@ const academyTestWorker = {
     if (path === "/api/academy") return request.method === "POST" ? createAcademy(request) : getAcademy(request);
     if (path === "/api/owner-summary") return getOwnerSummary(request);
     if (path === "/api/owner-analysis") return getOwnerAnalysis(request);
+    if (path === "/api/guardian/manage") {
+      if (request.method === "POST") return createGuardianInvitation(request);
+      if (request.method === "DELETE") return deleteGuardian(request);
+      return getGuardians(request);
+    }
+    if (path === "/api/guardian/claim") return claimGuardianInvitation(request);
+    if (path === "/api/guardian/children") return getGuardianChildren(request);
     if (path === "/api/winter-school") {
       if (request.method === "POST") return postWinterSchool(request);
       if (request.method === "DELETE") return deleteWinterSchool(request);
