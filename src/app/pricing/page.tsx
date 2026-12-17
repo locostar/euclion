@@ -43,7 +43,7 @@ export default function Pricing() {
             <p className={styles.detail}>1년간 이용 시 총 120,000원</p>
             <span className={styles.status}>구독 신청 준비 중</span>
           </article>
-          <article className={`${styles.card} ${styles.annual}`}>
+          <article className={styles.card}>
             <p className={styles.label}>1년 이용 시 20,000원 절약</p>
             <h2>연간 구독</h2>
             <p className={styles.description}>장기간 이용을 계획하는 학원을 위한 요금제예요.</p>

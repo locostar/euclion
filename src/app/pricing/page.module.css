@@ -6,8 +6,10 @@
 .notice { max-width: 850px; margin: 35px auto 0; padding: 17px 20px; background: #eaf3ec; border: 1px solid #d5e8dc; border-radius: 12px; color: #345b49; line-height: 1.7; }
 .notice p { margin-top: 4px; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; }
-.card { display: flex; flex-direction: column; padding: 30px; background: white; border: 1px solid #e1ebe4; border-radius: 16px; }
-.annual { border: 2px solid #5b9a78; background: #f2f8f3; }
+.card { display: flex; flex-direction: column; padding: 30px; background: white; border: 1px solid #e1ebe4; border-radius: 16px; transition: background-color .15s, border-color .15s; }
+@media (hover: hover) {
+  .card:hover { border-color: #5b9a78; background: #f2f8f3; }
+}
 .label { color: #548d73; font-size: 12px; font-weight: 800; }
 .card h2 { margin-top: 12px; font-size: 23px; }
 .description { min-height: 52px; margin-top: 12px; color: #647d70; line-height: 1.7; }
